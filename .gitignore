@@ -9,3 +9,5 @@ node_modules/
 .pytest_cache/
 *.o
 *.mat
+ab_*.txt
+*.part

@@ -38,7 +38,19 @@ benches/encode.rs   criterion benchmark: the grid, warm-up, medians
 bench-baseline.txt  raw criterion output for the baseline run
 ```
 
-## Status
+## Status: negative optimization result
 
-Baseline measured. The optimization change (T-2) is the next step; until it lands
-and the grid is re-run, no improvement figure is claimed. See
+Baseline measured, and one optimization was attempted and **rejected on
+evidence**:
+
+- The change removed a per-token `Vec<(char, isize)>` allocation in the ByteLevel
+  pre-tokenizer by feeding a `Vec<u8>` straight into `transform`.
+- Correctness: token-id checksums are identical to the stock crate
+  (`3885ed0bd197505b`, `1c90eed20f80f506` (ids, tokens, and offsets)).
+- Performance: a tightly interleaved A/B (3 alternating pairs) shows
+  **+0.43%** and **+0.67%** on the byte-level cells, i.e. slightly slower and
+  inside the machine's ±4% run-to-run noise. A control (WordPiece, which does not
+  use this code path) swung up to −10%, confirming the noise floor.
+
+So this crate is a benchmark harness and a documented negative result, not an
+optimization with a percentage to claim. Full analysis in

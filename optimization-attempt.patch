@@ -1,0 +1,33 @@
+--- /tmp/byte_level.rs.orig	2026-12-02 00:35:37.659228826 +0530
++++ tokenizers/src/pre_tokenizers/byte_level.rs	2026-12-02 00:37:29.026379371 +0530
+@@ -131,20 +131,16 @@
+             }
+         })?;
+         pretokenized.normalize(|normalized| {
+-            let s = normalized.get();
+-            let mut transformations: Vec<(char, isize)> = Vec::with_capacity(s.len());
+-            let mut i = 0;
+-            for cur_char in s.chars() {
+-                let size = cur_char.len_utf8();
+-                let bytes = s[i..i + size].as_bytes();
+-                i += size;
+-                transformations.extend(
+-                    bytes
+-                        .iter()
+-                        .enumerate()
+-                        .map(|(i, b)| (BYTES_CHAR[b], isize::from(i > 0))),
+-                );
+-            }
++            // Copy the bytes into an owned buffer so the immutable borrow of
++            // `normalized` ends before `transform` takes it mutably. This
++            // allocates n bytes instead of a Vec of (char, isize) tuples
++            // (16 bytes per entry), then maps each byte straight into the
++            // transform iterator.
++            let owned: Vec<u8> = normalized.get().as_bytes().to_vec();
++            let transformations = owned.into_iter().map(|b| {
++                let is_cont = (b & 0xC0) == 0x80;
++                (BYTES_CHAR[&b], isize::from(is_cont))
++            });
+             normalized.transform(transformations, 0);
+             Ok(())
+         })
