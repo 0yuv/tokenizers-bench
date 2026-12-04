@@ -23,10 +23,14 @@ Full grid in `bench-baseline.txt`.
 ## Reproduce
 
 ```
-cargo bench --bench encode
-# reduced sampling for a quick run:
+cargo test                              # encoding-stability tests
+cargo bench --bench encode              # full grid
 cargo bench --bench encode -- --warm-up-time 1 --measurement-time 3 --sample-size 20
 ```
+
+`cargo test` pins checksums of token ids, tokens, and offsets for both
+tokenizers. Any change to the encoding path that alters output fails the suite,
+which is the guard used before adopting an optimization.
 
 The tokenizers are built in code, so no model download is needed and the corpus
 bytes are identical run to run.
@@ -34,8 +38,9 @@ bytes are identical run to run.
 ## Layout
 
 ```
-benches/encode.rs   criterion benchmark: the grid, warm-up, medians
-bench-baseline.txt  raw criterion output for the baseline run
+benches/encode.rs        criterion benchmark: the grid, warm-up, medians
+tests/encoding_stable.rs pinned checksums + batch/single + truncation tests
+bench-baseline.txt       raw criterion output for the baseline run
 ```
 
 ## Status: negative optimization result
@@ -52,5 +57,5 @@ evidence**:
   inside the machine's ±4% run-to-run noise. A control (WordPiece, which does not
   use this code path) swung up to −10%, confirming the noise floor.
 
-So this crate is a benchmark harness and a documented negative result, not an
-optimization with a percentage to claim. Full analysis in
+Verdict: the change was not adopted. The harness and the raw A/B runs are in the
+repository (`optimization-attempt.patch`, `ab_*.txt`).
