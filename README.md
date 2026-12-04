@@ -67,9 +67,28 @@ a per-token allocation is a textbook optimization; the finding here is that it i
 inside the noise floor on this hardware. Reporting that honestly is the point, not
 the patch itself.
 
+## Why this matters, in plain terms
+
+Before a language model can read text, the text is chopped into small pieces called
+tokens. That chopping step looks trivial but runs on every request, so its speed
+matters at scale.
+
+This project builds a careful stopwatch for that step, then tries to make it faster.
+The attempt was to remove a small piece of wasted memory allocation. It worked, and
+the output was proven identical to before. But when measured properly, with runs
+alternated and repeated, the speedup was inside the noise. It was not actually
+faster.
+
+That negative result is the point. It is easy to measure a faster number by accident
+and ship it. It is harder, and more useful, to prove a change did nothing and say so
+plainly.
+
+What it does not do: it does not make the library faster, and the harness measures
+one kind of text on one machine.
+
 ## Limits
 
 One machine, one thermal state; per-pair swing of ±4% on the small cells. Reduced
-sampling (20–30) widens the intervals versus criterion's default (100). The
+sampling (20-30) widens the intervals versus criterion's default (100). The
 negative result is specific to this patch and this workload, not proof the crate
 cannot be optimized.
