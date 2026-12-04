@@ -59,3 +59,17 @@ evidence**:
 
 Verdict: the change was not adopted. The harness and the raw A/B runs are in the
 repository (`optimization-attempt.patch`, `ab_*.txt`).
+
+## Prior art and what is not new
+
+The Hugging Face `tokenizers` crate is already tuned for batch encoding. Removing
+a per-token allocation is a textbook optimization; the finding here is that it is
+inside the noise floor on this hardware. Reporting that honestly is the point, not
+the patch itself.
+
+## Limits
+
+One machine, one thermal state; per-pair swing of ±4% on the small cells. Reduced
+sampling (20–30) widens the intervals versus criterion's default (100). The
+negative result is specific to this patch and this workload, not proof the crate
+cannot be optimized.
