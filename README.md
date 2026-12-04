@@ -1,0 +1,75 @@
+# tokenizers-bench
+
+A benchmark harness for batch tokenization in the Hugging Face `tokenizers`
+crate, plus the optimization work done on top of it.
+
+## Baseline
+
+Measured on an AMD Ryzen 3 7320U, Rust 1.91.1, `tokenizers` 0.20.4, criterion 0.5.
+Two tokenizers (byte-level BPE and BERT WordPiece) across batch sizes 1/8/64 and
+sequence lengths 128/512/2048.
+
+| Tokenizer | Cell | Median |
+|---|---|---|
+| bytelevel_bpe | b1_s128 | 201.69 µs |
+| bytelevel_bpe | b8_s512 | 2.7803 ms |
+| bytelevel_bpe | b64_s2048 | 121.38 ms |
+| wordpiece | b1_s128 | 95.799 µs |
+| wordpiece | b64_s512 | 7.5544 ms |
+| wordpiece | b64_s2048 | 61.010 ms |
+
+Full grid in `bench-baseline.txt`.
+
+## Reproduce
+
+```
+cargo test                              # encoding-stability tests
+cargo bench --bench encode              # full grid
+cargo bench --bench encode -- --warm-up-time 1 --measurement-time 3 --sample-size 20
+```
+
+`cargo test` pins checksums of token ids, tokens, and offsets for both
+tokenizers. Any change to the encoding path that alters output fails the suite,
+which is the guard used before adopting an optimization.
+
+The tokenizers are built in code, so no model download is needed and the corpus
+bytes are identical run to run.
+
+## Layout
+
+```
+benches/encode.rs        criterion benchmark: the grid, warm-up, medians
+tests/encoding_stable.rs pinned checksums + batch/single + truncation tests
+bench-baseline.txt       raw criterion output for the baseline run
+```
+
+## Status: negative optimization result
+
+Baseline measured, and one optimization was attempted and **rejected on
+evidence**:
+
+- The change removed a per-token `Vec<(char, isize)>` allocation in the ByteLevel
+  pre-tokenizer by feeding a `Vec<u8>` straight into `transform`.
+- Correctness: token-id checksums are identical to the stock crate
+  (`3885ed0bd197505b`, `1c90eed20f80f506` (ids, tokens, and offsets)).
+- Performance: a tightly interleaved A/B (3 alternating pairs) shows
+  **+0.43%** and **+0.67%** on the byte-level cells, i.e. slightly slower and
+  inside the machine's ±4% run-to-run noise. A control (WordPiece, which does not
+  use this code path) swung up to −10%, confirming the noise floor.
+
+Verdict: the change was not adopted. The harness and the raw A/B runs are in the
+repository (`optimization-attempt.patch`, `ab_*.txt`).
+
+## Prior art and what is not new
+
+The Hugging Face `tokenizers` crate is already tuned for batch encoding. Removing
+a per-token allocation is a textbook optimization; the finding here is that it is
+inside the noise floor on this hardware. Reporting that honestly is the point, not
+the patch itself.
+
+## Limits
+
+One machine, one thermal state; per-pair swing of ±4% on the small cells. Reduced
+sampling (20–30) widens the intervals versus criterion's default (100). The
+negative result is specific to this patch and this workload, not proof the crate
+cannot be optimized.

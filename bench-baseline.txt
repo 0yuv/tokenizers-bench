@@ -1,0 +1,210 @@
+    Finished `bench` profile [optimized + debuginfo] target(s) in 0.08s
+     Running benches/encode.rs (target/release/deps/encode-8285e0be81fecb4e)
+Gnuplot not found, using plotters backend
+Benchmarking bytelevel_bpe/b1_s128
+Benchmarking bytelevel_bpe/b1_s128: Warming up for 1.0000 s
+Benchmarking bytelevel_bpe/b1_s128: Collecting 20 samples in estimated 3.0023 s (14k iterations)
+Benchmarking bytelevel_bpe/b1_s128: Analyzing
+bytelevel_bpe/b1_s128   time:   [200.28 µs 201.69 µs 203.13 µs]
+                        thrpt:  [630.14 Kelem/s 634.64 Kelem/s 639.11 Kelem/s]
+                 change:
+                        time:   [-3.4522% -1.5999% -0.0786%] (p = 0.07 > 0.05)
+                        thrpt:  [+0.0787% +1.6259% +3.5757%]
+                        No change in performance detected.
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) high mild
+Benchmarking bytelevel_bpe/b8_s128
+Benchmarking bytelevel_bpe/b8_s128: Warming up for 1.0000 s
+Benchmarking bytelevel_bpe/b8_s128: Collecting 20 samples in estimated 3.0940 s (4410 iterations)
+Benchmarking bytelevel_bpe/b8_s128: Analyzing
+bytelevel_bpe/b8_s128   time:   [633.80 µs 654.02 µs 677.66 µs]
+                        thrpt:  [1.5111 Melem/s 1.5657 Melem/s 1.6157 Melem/s]
+                 change:
+                        time:   [+2.3517% +9.6507% +16.972%] (p = 0.01 < 0.05)
+                        thrpt:  [-14.510% -8.8013% -2.2977%]
+                        Performance has regressed.
+Benchmarking bytelevel_bpe/b64_s128
+Benchmarking bytelevel_bpe/b64_s128: Warming up for 1.0000 s
+Benchmarking bytelevel_bpe/b64_s128: Collecting 20 samples in estimated 3.7833 s (840 iterations)
+Benchmarking bytelevel_bpe/b64_s128: Analyzing
+bytelevel_bpe/b64_s128  time:   [4.2459 ms 4.3779 ms 4.5283 ms]
+                        thrpt:  [1.8091 Melem/s 1.8712 Melem/s 1.9294 Melem/s]
+                 change:
+                        time:   [-4.8114% +0.3178% +5.0122%] (p = 0.91 > 0.05)
+                        thrpt:  [-4.7729% -0.3167% +5.0546%]
+                        No change in performance detected.
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) high mild
+Benchmarking bytelevel_bpe/b1_s512
+Benchmarking bytelevel_bpe/b1_s512: Warming up for 1.0000 s
+Benchmarking bytelevel_bpe/b1_s512: Collecting 20 samples in estimated 3.1179 s (3570 iterations)
+Benchmarking bytelevel_bpe/b1_s512: Analyzing
+bytelevel_bpe/b1_s512   time:   [859.93 µs 865.85 µs 872.32 µs]
+                        thrpt:  [586.94 Kelem/s 591.32 Kelem/s 595.39 Kelem/s]
+                 change:
+                        time:   [-2.4686% -1.3705% -0.2491%] (p = 0.02 < 0.05)
+                        thrpt:  [+0.2497% +1.3895% +2.5311%]
+                        Change within noise threshold.
+Found 4 outliers among 20 measurements (20.00%)
+  4 (20.00%) high severe
+Benchmarking bytelevel_bpe/b8_s512
+Benchmarking bytelevel_bpe/b8_s512: Warming up for 1.0000 s
+Benchmarking bytelevel_bpe/b8_s512: Collecting 20 samples in estimated 3.3924 s (1260 iterations)
+Benchmarking bytelevel_bpe/b8_s512: Analyzing
+bytelevel_bpe/b8_s512   time:   [2.6961 ms 2.7803 ms 2.8902 ms]
+                        thrpt:  [1.4172 Melem/s 1.4732 Melem/s 1.5192 Melem/s]
+                 change:
+                        time:   [+2.7237% +10.275% +18.607%] (p = 0.02 < 0.05)
+                        thrpt:  [-15.688% -9.3178% -2.6515%]
+                        Performance has regressed.
+Benchmarking bytelevel_bpe/b64_s512
+Benchmarking bytelevel_bpe/b64_s512: Warming up for 1.0000 s
+
+Warning: Unable to complete 20 samples in 3.0s. You may wish to increase target time to 4.6s, enable flat sampling, or reduce sample count to 10.
+Benchmarking bytelevel_bpe/b64_s512: Collecting 20 samples in estimated 4.5626 s (210 iterations)
+Benchmarking bytelevel_bpe/b64_s512: Analyzing
+bytelevel_bpe/b64_s512  time:   [21.866 ms 22.433 ms 23.042 ms]
+                        thrpt:  [1.4221 Melem/s 1.4607 Melem/s 1.4986 Melem/s]
+                 change:
+                        time:   [-3.1073% +0.1329% +3.2242%] (p = 0.93 > 0.05)
+                        thrpt:  [-3.1235% -0.1327% +3.2069%]
+                        No change in performance detected.
+Benchmarking bytelevel_bpe/b1_s2048
+Benchmarking bytelevel_bpe/b1_s2048: Warming up for 1.0000 s
+Benchmarking bytelevel_bpe/b1_s2048: Collecting 20 samples in estimated 3.6398 s (1050 iterations)
+Benchmarking bytelevel_bpe/b1_s2048: Analyzing
+bytelevel_bpe/b1_s2048  time:   [3.3832 ms 3.4170 ms 3.4664 ms]
+                        thrpt:  [590.81 Kelem/s 599.36 Kelem/s 605.34 Kelem/s]
+                 change:
+                        time:   [-3.5371% -2.4967% -1.3588%] (p = 0.00 < 0.05)
+                        thrpt:  [+1.3775% +2.5607% +3.6668%]
+                        Performance has improved.
+Found 2 outliers among 20 measurements (10.00%)
+  2 (10.00%) high severe
+Benchmarking bytelevel_bpe/b8_s2048
+Benchmarking bytelevel_bpe/b8_s2048: Warming up for 1.0000 s
+Benchmarking bytelevel_bpe/b8_s2048: Collecting 20 samples in estimated 5.9795 s (420 iterations)
+Benchmarking bytelevel_bpe/b8_s2048: Analyzing
+bytelevel_bpe/b8_s2048  time:   [13.917 ms 14.089 ms 14.292 ms]
+                        thrpt:  [1.1464 Melem/s 1.1629 Melem/s 1.1773 Melem/s]
+                 change:
+                        time:   [-2.3883% -0.1781% +2.1017%] (p = 0.88 > 0.05)
+                        thrpt:  [-2.0584% +0.1784% +2.4468%]
+                        No change in performance detected.
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) high mild
+Benchmarking bytelevel_bpe/b64_s2048
+Benchmarking bytelevel_bpe/b64_s2048: Warming up for 1.0000 s
+Benchmarking bytelevel_bpe/b64_s2048: Collecting 20 samples in estimated 4.7963 s (40 iterations)
+Benchmarking bytelevel_bpe/b64_s2048: Analyzing
+bytelevel_bpe/b64_s2048 time:   [119.46 ms 121.38 ms 123.48 ms]
+                        thrpt:  [1.0615 Melem/s 1.0798 Melem/s 1.0972 Melem/s]
+                 change:
+                        time:   [-1.7630% +0.6935% +3.1072%] (p = 0.60 > 0.05)
+                        thrpt:  [-3.0135% -0.6888% +1.7946%]
+                        No change in performance detected.
+
+Benchmarking wordpiece/b1_s128
+Benchmarking wordpiece/b1_s128: Warming up for 1.0000 s
+Benchmarking wordpiece/b1_s128: Collecting 20 samples in estimated 3.0092 s (31k iterations)
+Benchmarking wordpiece/b1_s128: Analyzing
+wordpiece/b1_s128       time:   [95.588 µs 95.799 µs 96.013 µs]
+                        thrpt:  [1.3332 Melem/s 1.3361 Melem/s 1.3391 Melem/s]
+                 change:
+                        time:   [-2.5511% -0.9897% +0.3581%] (p = 0.22 > 0.05)
+                        thrpt:  [-0.3569% +0.9995% +2.6178%]
+                        No change in performance detected.
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) high mild
+Benchmarking wordpiece/b8_s128
+Benchmarking wordpiece/b8_s128: Warming up for 1.0000 s
+Benchmarking wordpiece/b8_s128: Collecting 20 samples in estimated 3.0121 s (10k iterations)
+Benchmarking wordpiece/b8_s128: Analyzing
+wordpiece/b8_s128       time:   [303.10 µs 322.19 µs 341.21 µs]
+                        thrpt:  [3.0011 Melem/s 3.1783 Melem/s 3.3784 Melem/s]
+                 change:
+                        time:   [+0.2613% +7.0517% +14.964%] (p = 0.06 > 0.05)
+                        thrpt:  [-13.017% -6.5872% -0.2606%]
+                        No change in performance detected.
+Benchmarking wordpiece/b64_s128
+Benchmarking wordpiece/b64_s128: Warming up for 1.0000 s
+Benchmarking wordpiece/b64_s128: Collecting 20 samples in estimated 3.3034 s (1680 iterations)
+Benchmarking wordpiece/b64_s128: Analyzing
+wordpiece/b64_s128      time:   [1.8920 ms 1.9288 ms 1.9715 ms]
+                        thrpt:  [4.1552 Melem/s 4.2472 Melem/s 4.3299 Melem/s]
+                 change:
+                        time:   [-0.2982% +3.8382% +8.3532%] (p = 0.09 > 0.05)
+                        thrpt:  [-7.7093% -3.6963% +0.2991%]
+                        No change in performance detected.
+Found 3 outliers among 20 measurements (15.00%)
+  2 (10.00%) high mild
+  1 (5.00%) high severe
+Benchmarking wordpiece/b1_s512
+Benchmarking wordpiece/b1_s512: Warming up for 1.0000 s
+Benchmarking wordpiece/b1_s512: Collecting 20 samples in estimated 3.0537 s (8610 iterations)
+Benchmarking wordpiece/b1_s512: Analyzing
+wordpiece/b1_s512       time:   [348.53 µs 350.27 µs 351.59 µs]
+                        thrpt:  [1.4562 Melem/s 1.4617 Melem/s 1.4690 Melem/s]
+                 change:
+                        time:   [-1.6853% -0.9969% -0.3202%] (p = 0.01 < 0.05)
+                        thrpt:  [+0.3212% +1.0069% +1.7142%]
+                        Change within noise threshold.
+Benchmarking wordpiece/b8_s512
+Benchmarking wordpiece/b8_s512: Warming up for 1.0000 s
+Benchmarking wordpiece/b8_s512: Collecting 20 samples in estimated 3.1438 s (2940 iterations)
+Benchmarking wordpiece/b8_s512: Analyzing
+wordpiece/b8_s512       time:   [1.0539 ms 1.1282 ms 1.2145 ms]
+                        thrpt:  [3.3725 Melem/s 3.6305 Melem/s 3.8867 Melem/s]
+                 change:
+                        time:   [-4.1332% +3.2722% +10.809%] (p = 0.41 > 0.05)
+                        thrpt:  [-9.7548% -3.1685% +4.3114%]
+                        No change in performance detected.
+Found 3 outliers among 20 measurements (15.00%)
+  3 (15.00%) high mild
+Benchmarking wordpiece/b64_s512
+Benchmarking wordpiece/b64_s512: Warming up for 1.0000 s
+Benchmarking wordpiece/b64_s512: Collecting 20 samples in estimated 3.1773 s (420 iterations)
+Benchmarking wordpiece/b64_s512: Analyzing
+wordpiece/b64_s512      time:   [7.4159 ms 7.5544 ms 7.7524 ms]
+                        thrpt:  [4.2268 Melem/s 4.3376 Melem/s 4.4186 Melem/s]
+                 change:
+                        time:   [-0.5842% +3.6490% +8.9410%] (p = 0.14 > 0.05)
+                        thrpt:  [-8.2072% -3.5206% +0.5876%]
+                        No change in performance detected.
+Benchmarking wordpiece/b1_s2048
+Benchmarking wordpiece/b1_s2048: Warming up for 1.0000 s
+Benchmarking wordpiece/b1_s2048: Collecting 20 samples in estimated 3.1438 s (2310 iterations)
+Benchmarking wordpiece/b1_s2048: Analyzing
+wordpiece/b1_s2048      time:   [1.2962 ms 1.3048 ms 1.3170 ms]
+                        thrpt:  [1.5551 Melem/s 1.5696 Melem/s 1.5800 Melem/s]
+                 change:
+                        time:   [+0.0173% +1.1603% +2.4270%] (p = 0.06 > 0.05)
+                        thrpt:  [-2.3695% -1.1470% -0.0173%]
+                        No change in performance detected.
+Found 3 outliers among 20 measurements (15.00%)
+  2 (10.00%) high mild
+  1 (5.00%) high severe
+Benchmarking wordpiece/b8_s2048
+Benchmarking wordpiece/b8_s2048: Warming up for 1.0000 s
+Benchmarking wordpiece/b8_s2048: Collecting 20 samples in estimated 3.1912 s (420 iterations)
+Benchmarking wordpiece/b8_s2048: Analyzing
+wordpiece/b8_s2048      time:   [7.0316 ms 7.2126 ms 7.4224 ms]
+                        thrpt:  [2.2074 Melem/s 2.2716 Melem/s 2.3301 Melem/s]
+                 change:
+                        time:   [+18.795% +23.102% +27.926%] (p = 0.00 < 0.05)
+                        thrpt:  [-21.830% -18.767% -15.821%]
+                        Performance has regressed.
+Found 2 outliers among 20 measurements (10.00%)
+  1 (5.00%) high mild
+  1 (5.00%) high severe
+Benchmarking wordpiece/b64_s2048
+Benchmarking wordpiece/b64_s2048: Warming up for 1.0000 s
+Benchmarking wordpiece/b64_s2048: Collecting 20 samples in estimated 3.6109 s (60 iterations)
+Benchmarking wordpiece/b64_s2048: Analyzing
+wordpiece/b64_s2048     time:   [58.661 ms 61.010 ms 63.529 ms]
+                        thrpt:  [2.0632 Melem/s 2.1484 Melem/s 2.2344 Melem/s]
+                 change:
+                        time:   [+17.266% +22.387% +28.160%] (p = 0.00 < 0.05)
+                        thrpt:  [-21.972% -18.292% -14.724%]
+                        Performance has regressed.
+
