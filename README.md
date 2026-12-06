@@ -3,6 +3,8 @@
 A benchmark harness for batch tokenization in the Hugging Face `tokenizers`
 crate, plus the optimization work done on top of it.
 
+A patch proven byte-identical, measured at +0.4% against a +/-4% noise floor, with a control swinging 10% to pin the floor itself.
+
 ## Baseline
 
 Measured on an AMD Ryzen 3 7320U, Rust 1.91.1, `tokenizers` 0.20.4, criterion 0.5.
@@ -60,35 +62,29 @@ evidence**:
 Verdict: the change was not adopted. The harness and the raw A/B runs are in the
 repository (`optimization-attempt.patch`, `ab_*.txt`).
 
-## Prior art and what is not new
+## Related work
 
-The Hugging Face `tokenizers` crate is already tuned for batch encoding. Removing
-a per-token allocation is a textbook optimization; the finding here is that it is
-inside the noise floor on this hardware. Reporting that honestly is the point, not
-the patch itself.
+The Hugging Face `tokenizers` crate is already tuned for batch encoding (Wolf et al.
+2019). Removing a per-token allocation is textbook. The contribution is the harness
+and the measurement discipline that can tell a real gain from a noise artifact.
 
-## Why this matters, in plain terms
+## Why a measured non-gain is worth more than a claim
 
-Before a language model can read text, the text is chopped into small pieces called
-tokens. That chopping step looks trivial but runs on every request, so its speed
-matters at scale.
+Before a language model reads text, the text is chopped into tokens. That step runs on
+every request, so its speed matters at scale.
 
-This project builds a careful stopwatch for that step, then tries to make it faster.
-The attempt was to remove a small piece of wasted memory allocation. It worked, and
-the output was proven identical to before. But when measured properly, with runs
-alternated and repeated, the speedup was inside the noise. It was not actually
-faster.
+This project builds a careful stopwatch for it, then tries to make it faster. The
+attempt removed a small wasted allocation. The output was proven byte-identical to
+before. But measured properly, with runs alternated and repeated, the change sat inside
+the machine's +/-4% noise floor: not actually faster. A control that does not touch
+this code path swung 10%, which pins the noise floor.
 
-That negative result is the point. It is easy to measure a faster number by accident
-and ship it. It is harder, and more useful, to prove a change did nothing and say so
-plainly.
+Anyone can produce a faster number by accident and ship it. Producing a number that
+survives alternation, repetition, and a control, and reporting that it is noise, is the
+harder skill and the one this repo exists to show.
 
-What it does not do: it does not make the library faster, and the harness measures
-one kind of text on one machine.
+## Scope
 
-## Limits
-
-One machine, one thermal state; per-pair swing of ±4% on the small cells. Reduced
-sampling (20-30) widens the intervals versus criterion's default (100). The
-negative result is specific to this patch and this workload, not proof the crate
-cannot be optimized.
+One machine, one thermal state, +/-4% per-pair swing on the small cells. Reduced
+sampling (20-30) widens intervals versus criterion's default (100). The result is
+specific to this patch and this workload, not proof the crate cannot be optimized.
