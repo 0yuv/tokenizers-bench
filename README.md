@@ -42,7 +42,11 @@ bytes are identical run to run.
 ```
 benches/encode.rs        criterion benchmark: the grid, warm-up, medians
 tests/encoding_stable.rs pinned checksums + batch/single + truncation tests
+scripts/ab_controlled.sh  interleaved stock-vs-patch runs
+scripts/ab_summary.py    parses the runs into the results table
+results/ab-summary.md    the controlled A/B table and its reading
 bench-baseline.txt       raw criterion output for the baseline run
+ab_*.txt, ab2_*.txt      raw A/B runs
 ```
 
 ## Status: negative optimization result
@@ -54,13 +58,20 @@ evidence**:
   pre-tokenizer by feeding a `Vec<u8>` straight into `transform`.
 - Correctness: token-id checksums are identical to the stock crate
   (`3885ed0bd197505b`, `1c90eed20f80f506` (ids, tokens, and offsets)).
-- Performance: a tightly interleaved A/B (3 alternating pairs) shows
-  **+0.43%** and **+0.67%** on the byte-level cells, i.e. slightly slower and
-  inside the machine's ±4% run-to-run noise. A control (WordPiece, which does not
-  use this code path) swung up to −10%, confirming the noise floor.
+- Performance: a tightly interleaved A/B shows the patch is not measurable. In the
+  first three-pair set the byte-level cells moved +0.43% and +0.67% (inside the
+  ±4% noise). A controlled re-run with WordPiece cells added measures the drift
+  directly: the untouched control moved 1.58% and 2.06%, while the patched cells
+  moved 0.85% and 1.32%. The control moves more than the treatment, so the change
+  is noise, not speed.
+- The controlled numbers are reproducible: `scripts/ab_controlled.sh` runs three
+  alternating stock/patch pairs through cargo's inline `--config` (Cargo.toml
+  stays stock), and `scripts/ab_summary.py` turns the raw runs into the table in
+  `results/ab-summary.md`.
 
-Verdict: the change was not adopted. The harness and the raw A/B runs are in the
-repository (`optimization-attempt.patch`, `ab_*.txt`).
+Verdict: the change was not adopted. The harness, the raw A/B runs
+(`ab_*.txt`, `ab2_*.txt`) and the patch (`optimization-attempt.patch`) are in the
+repository.
 
 ## Related work
 

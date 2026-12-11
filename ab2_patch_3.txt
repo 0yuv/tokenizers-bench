@@ -1,0 +1,87 @@
+     Locking 1 package to latest compatible version
+      Adding tokenizers v0.20.4 (/tmp/tokenizers-src/tokenizers)
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> /tmp/tokenizers-src/tokenizers/src/models/unigram/model.rs:366:17
+    |
+366 |     pub fn iter(&self) -> UnigramIterator {
+    |                 ^^^^^     ^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                 |
+    |                 the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+366 |     pub fn iter(&self) -> UnigramIterator<'_> {
+    |                                          ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> /tmp/tokenizers-src/tokenizers/src/models/unigram/trie.rs:33:36
+   |
+33 |     pub fn common_prefix_search<T>(&self, iterator: T) -> TrieIterator<Label, T>
+   |                                    ^^^^^                  ^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+   |                                    |
+   |                                    the lifetime is elided here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+   |
+33 |     pub fn common_prefix_search<T>(&self, iterator: T) -> TrieIterator<'_, Label, T>
+   |                                                                        +++
+
+warning: `tokenizers` (lib) generated 2 warnings (run `cargo fix --lib -p tokenizers` to apply 2 suggestions)
+    Finished `bench` profile [optimized + debuginfo] target(s) in 0.08s
+     Running benches/encode.rs (target/release/deps/encode-5bb84e7b204babe9)
+Gnuplot not found, using plotters backend
+Benchmarking bytelevel_bpe/b8_s128
+Benchmarking bytelevel_bpe/b8_s128: Warming up for 1.0000 s
+Benchmarking bytelevel_bpe/b8_s128: Collecting 20 samples in estimated 3.0089 s (5670 iterations)
+Benchmarking bytelevel_bpe/b8_s128: Analyzing
+bytelevel_bpe/b8_s128   time:   [522.28 µs 541.55 µs 565.94 µs]
+                        thrpt:  [1.8094 Melem/s 1.8909 Melem/s 1.9606 Melem/s]
+                 change:
+                        time:   [-12.211% -5.9083% +0.3528%] (p = 0.09 > 0.05)
+                        thrpt:  [-0.3516% +6.2794% +13.910%]
+                        No change in performance detected.
+Found 3 outliers among 20 measurements (15.00%)
+  2 (10.00%) high mild
+  1 (5.00%) high severe
+Benchmarking bytelevel_bpe/b8_s512
+Benchmarking bytelevel_bpe/b8_s512: Warming up for 1.0000 s
+Benchmarking bytelevel_bpe/b8_s512: Collecting 20 samples in estimated 3.0871 s (1260 iterations)
+Benchmarking bytelevel_bpe/b8_s512: Analyzing
+bytelevel_bpe/b8_s512   time:   [2.3733 ms 2.4815 ms 2.6025 ms]
+                        thrpt:  [1.5739 Melem/s 1.6506 Melem/s 1.7259 Melem/s]
+                 change:
+                        time:   [-9.7391% -2.6860% +4.5646%] (p = 0.50 > 0.05)
+                        thrpt:  [-4.3654% +2.7601% +10.790%]
+                        No change in performance detected.
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) high mild
+
+Benchmarking wordpiece/b8_s128
+Benchmarking wordpiece/b8_s128: Warming up for 1.0000 s
+Benchmarking wordpiece/b8_s128: Collecting 20 samples in estimated 3.0171 s (12k iterations)
+Benchmarking wordpiece/b8_s128: Analyzing
+wordpiece/b8_s128       time:   [240.24 µs 247.10 µs 256.17 µs]
+                        thrpt:  [3.9974 Melem/s 4.1440 Melem/s 4.2623 Melem/s]
+                 change:
+                        time:   [-1.8634% +4.8490% +12.213%] (p = 0.20 > 0.05)
+                        thrpt:  [-10.884% -4.6247% +1.8988%]
+                        No change in performance detected.
+Found 3 outliers among 20 measurements (15.00%)
+  2 (10.00%) high mild
+  1 (5.00%) high severe
+Benchmarking wordpiece/b8_s512
+Benchmarking wordpiece/b8_s512: Warming up for 1.0000 s
+Benchmarking wordpiece/b8_s512: Collecting 20 samples in estimated 3.0379 s (3570 iterations)
+Benchmarking wordpiece/b8_s512: Analyzing
+wordpiece/b8_s512       time:   [812.83 µs 834.68 µs 861.47 µs]
+                        thrpt:  [4.7547 Melem/s 4.9072 Melem/s 5.0392 Melem/s]
+                 change:
+                        time:   [-7.8491% -3.2247% +1.6533%] (p = 0.21 > 0.05)
+                        thrpt:  [-1.6264% +3.3321% +8.5176%]
+                        No change in performance detected.
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) high mild
+

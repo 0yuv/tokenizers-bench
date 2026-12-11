@@ -1,0 +1,54 @@
+    Finished `bench` profile [optimized + debuginfo] target(s) in 0.08s
+     Running benches/encode.rs (target/release/deps/encode-d36f272c50ae5e74)
+Gnuplot not found, using plotters backend
+Benchmarking bytelevel_bpe/b8_s128
+Benchmarking bytelevel_bpe/b8_s128: Warming up for 1.0000 s
+Benchmarking bytelevel_bpe/b8_s128: Collecting 20 samples in estimated 3.0986 s (5880 iterations)
+Benchmarking bytelevel_bpe/b8_s128: Analyzing
+bytelevel_bpe/b8_s128   time:   [535.64 µs 552.26 µs 572.90 µs]
+                        thrpt:  [1.7874 Melem/s 1.8542 Melem/s 1.9117 Melem/s]
+                 change:
+                        time:   [-1.2338% +5.7524% +12.939%] (p = 0.13 > 0.05)
+                        thrpt:  [-11.457% -5.4395% +1.2492%]
+                        No change in performance detected.
+Found 2 outliers among 20 measurements (10.00%)
+  1 (5.00%) high mild
+  1 (5.00%) high severe
+Benchmarking bytelevel_bpe/b8_s512
+Benchmarking bytelevel_bpe/b8_s512: Warming up for 1.0000 s
+Benchmarking bytelevel_bpe/b8_s512: Collecting 20 samples in estimated 3.1495 s (1260 iterations)
+Benchmarking bytelevel_bpe/b8_s512: Analyzing
+bytelevel_bpe/b8_s512   time:   [2.3794 ms 2.4917 ms 2.6508 ms]
+                        thrpt:  [1.5452 Melem/s 1.6439 Melem/s 1.7214 Melem/s]
+                 change:
+                        time:   [+0.8728% +7.5163% +15.300%] (p = 0.05 < 0.05)
+                        thrpt:  [-13.270% -6.9908% -0.8653%]
+                        Change within noise threshold.
+Found 3 outliers among 20 measurements (15.00%)
+  3 (15.00%) high mild
+
+Benchmarking wordpiece/b8_s128
+Benchmarking wordpiece/b8_s128: Warming up for 1.0000 s
+Benchmarking wordpiece/b8_s128: Collecting 20 samples in estimated 3.0228 s (12k iterations)
+Benchmarking wordpiece/b8_s128: Analyzing
+wordpiece/b8_s128       time:   [236.79 µs 247.49 µs 260.45 µs]
+                        thrpt:  [3.9316 Melem/s 4.1375 Melem/s 4.3244 Melem/s]
+                 change:
+                        time:   [-11.418% -6.0624% +0.1074%] (p = 0.05 > 0.05)
+                        thrpt:  [-0.1073% +6.4537% +12.890%]
+                        No change in performance detected.
+Found 2 outliers among 20 measurements (10.00%)
+  2 (10.00%) high severe
+Benchmarking wordpiece/b8_s512
+Benchmarking wordpiece/b8_s512: Warming up for 1.0000 s
+Benchmarking wordpiece/b8_s512: Collecting 20 samples in estimated 3.1652 s (3780 iterations)
+Benchmarking wordpiece/b8_s512: Analyzing
+wordpiece/b8_s512       time:   [839.11 µs 868.46 µs 898.71 µs]
+                        thrpt:  [4.5576 Melem/s 4.7164 Melem/s 4.8813 Melem/s]
+                 change:
+                        time:   [-8.4927% -1.1041% +6.0576%] (p = 0.78 > 0.05)
+                        thrpt:  [-5.7116% +1.1165% +9.2809%]
+                        No change in performance detected.
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) high mild
+
